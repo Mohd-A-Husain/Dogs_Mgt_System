@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dog Details</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+
+  <div> 
+  <h1><%= dog.name %></h1>
+
+  <img src="<%= dog.image %>" alt="<%= dog.name %>">
+
+  <p>Breed: <%= dog.breed %></p>
+  <p>Color: <%= dog.color %></p>
+
+  <% if (dog.isVaccinated) { %>
+    <p>Vaccinated: Yes</p>
+  <% } else { %>
+    <p>Vaccinated: No</p>
+  <% } %>
+
+  <form action="/dogs/<%= dog._id %>?_method=DELETE" method="POST">
+    <button type="submit">Delete Dog</button>
+  </form>
+
+  </div>
+
+  <a href="/dogs/<%= dog._id %>/edit">Edit Dog</a>
+  <a href="/dogs">Back to All Dogs</a>
+
+</body>
+</html>

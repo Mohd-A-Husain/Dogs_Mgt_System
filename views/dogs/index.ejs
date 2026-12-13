@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Dogs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+
+  <h1>All Dogs</h1>
+
+  <div class="dog-grid">
+    <% dogs.forEach((dog) => { %>
+      <article class="dog-card">
+        <img src="<%= dog.image %>" alt="<%= dog.name %>">
+        <h2>
+         <a href="/dogs/<%= dog._id %>"><%= dog.name %></a>
+        </h2>
+        <p>Breed: <%= dog.breed %></p>
+        <p>Color: <%= dog.color %></p>
+      </article>
+    <% }) %>
+  </div>
+</body>
+</html>

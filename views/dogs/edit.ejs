@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Dog</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+
+  <h1>Edit <%= dog.name %></h1>
+
+  <form action="/dogs/<%= dog._id %>?_method=PUT" method="POST">
+
+    <label for="name">Name:</label>
+    <input type="text" name="name" id="name" value="<%= dog.name %>">
+
+    <label for="breed">Breed:</label>
+    <input type="text" name="breed" id="breed" value="<%= dog.breed %>">
+
+    <label for="color">Color:</label>
+    <input type="text" name="color" id="color" value="<%= dog.color %>">
+
+    <label for="image">Image URL:</label>
+    <input type="url" name="image" id="image" value="<%= dog.image %>">
+
+    <label for="isVaccinated">Vaccinated?</label>
+
+    <% if (dog.isVaccinated) { %>
+      <input type="checkbox" name="isVaccinated" id="isVaccinated" checked>
+    <% } else { %>
+      <input type="checkbox" name="isVaccinated" id="isVaccinated">
+    <% } %>
+
+    <button type="submit">Update Dog</button>
+
+  </form>
+
+  <a href="/dogs">Back to All Dogs</a>
+
+</body>
+</html>

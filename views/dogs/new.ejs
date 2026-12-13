@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+  <title>Add a Dog</title>
+</head>
+<body>
+  <%- include('../partials/nav.ejs') %>
+
+  <h1>Add a Dog</h1>
+
+  <form action="/dogs" method="POST">
+    <label for="name">Dog name:</label>
+    <input type="text" name="name" id="name">
+
+    <label for="breed">Breed:</label>
+    <input type="text" name="breed" id="breed">
+
+    <label for="color">Color:</label>
+    <input type="text" name="color" id="color">
+
+    <label for="image">Image URL:</label>
+    <input type="url" name="image" id="image">
+
+    <div>
+      <label for="is-vaccinated">Vaccinated?</label>
+      <input type="checkbox" name="isVaccinated" id="is-vaccinated">
+    </div>
+
+    <button type="submit">Add Dog</button>
+  </form>
+</body>
+</html>
